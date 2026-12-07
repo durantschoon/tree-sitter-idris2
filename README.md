@@ -23,7 +23,6 @@ The parser covers the standardized core Idris 2 recoverable syntax:
 - [Project plan](docs/PROJECT_PLAN.md) — goals, scope, milestones, and definition of done.
 - [Graphify integration design](docs/GRAPHIFY_INTEGRATION.md) — proposed extractor contract and upstream PR boundary.
 - [Architecture Decision Records](docs/adr/README.md) — ADR index and historical [decision log](docs/DECISIONS.md) (`D001`–`D009`).
-- [Handoff note](docs/HANDOFF.md) — repository state and resumption guide.
 
 ## Development & Testing
 
