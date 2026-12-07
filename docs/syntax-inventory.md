@@ -95,64 +95,61 @@ The corpus establishes the following supported constructs:
 | `# Header\nProse notes` | `literate_comment` | prose lines in literate files are captured as `literate_comment` extras |
 
 The source-file root remains `module` for compatibility with the inherited
-grammar. `module_name` contains one or more `identifier` nodes separated by
-`.` and is intentionally separate from expression `qualified_name`. The
-expression grammar now recognizes applications whose arguments are separated
-by horizontal whitespace, so a newline still separates neighboring
-declarations without adding Idris layout semantics. Application atoms include
-identifiers, qualified names, holes, numbers, chars, strings, and parenthesized
-expressions. Types retain the Stage 01 `type` node and now accept explicit and
-implicit dependent binders as type atoms. Stage 04 adds an `operator` node for
-ASCII symbolic runs and an `operator_name` node for parenthesized declaration
-or expression names. Infix expressions use an `infix_expression` node with
-`left`, `operator`, and `right` fields; the current syntax-only policy treats
-all operators as one left-associative precedence, with application binding
-tighter and parentheses providing explicit grouping. A hidden lexical rule
-consumes same-line spacing before an infix operator so it cannot be mistaken
-for an application argument separator; the public field remains the stable
-`operator` node. Stage 05 adds `lambda_expression` with repeated `parameter`
+grammar. `module_name` contains one or more `identifier` nodes separated by `.`
+and is intentionally separate from expression `qualified_name`. The expression
+grammar now recognizes applications whose arguments are separated by horizontal
+whitespace, so a newline still separates neighboring declarations without adding
+Idris layout semantics. Application atoms include identifiers, qualified names,
+holes, numbers, chars, strings, and parenthesized expressions. Types use the
+`type` node and accept explicit and implicit dependent binders as type atoms. An
+`operator` node covers ASCII symbolic runs, and an `operator_name` node covers
+parenthesized declaration or expression names. Infix expressions use an
+`infix_expression` node with `left`, `operator`, and `right` fields; the current
+syntax-only policy treats all operators as one left-associative precedence, with
+application binding tighter and parentheses providing explicit grouping. A
+hidden lexical rule consumes same-line spacing before an infix operator so it
+cannot be mistaken for an application argument separator; the public field
+remains the stable `operator` node. `lambda_expression` has repeated `parameter`
 fields and one `body` field. Lambda parameters may be identifiers or the
-existing explicit/implicit binder nodes. Function definitions retain their
-Stage 01–04 `name` and `body` fields and now have optional repeated
-`parameter` fields, each containing a `pattern`. Patterns cover identifiers,
-literals, holes, and parenthesized patterns. Parenthesized patterns can
-contain a capitalized constructor application, whose stable
-`constructor_application_pattern` node has a `constructor` field and repeated
-`argument` fields. This capitalized, parenthesized boundary is a deliberate
-syntax-only compatibility slice: it keeps `f x y` as two parameters and avoids
-introducing layout state or constructor resolution.
-Stage 06 adds delimiter-based `case_expression` nodes with a named `scrutinee`
+existing explicit/implicit binder nodes. Function definitions have `name` and
+`body` fields and optional repeated `parameter` fields, each containing a
+`pattern`. Patterns cover identifiers, literals, holes, and parenthesized
+patterns. Parenthesized patterns can contain a capitalized constructor
+application, whose stable `constructor_application_pattern` node has a
+`constructor` field and repeated `argument` fields. This capitalized,
+parenthesized boundary is a deliberate syntax-only compatibility slice: it keeps
+`f x y` as two parameters and avoids introducing layout state or constructor
+resolution. Delimiter-based `case_expression` nodes have a named `scrutinee`
 field and repeated `alternative` fields. Each `case_alternative` has named
 `pattern` and `body` fields; constructor applications reuse the existing
 `constructor_application_pattern` node. A case body uses the existing
 expression/infix/application shapes while reserving explicit `|` separators
 inside the case. A bounded hidden recovery rule preserves the surrounding
-function/lambda tree for an incomplete branch such as `case value of Just x
-=>`; missing `of` and layout-separated alternatives remain deferred.
-Stage 07 adds a case-only `constructor_pattern` node for bare capitalized
-constructors such as `Nothing`. Unparenthesized applied constructors such as
-`Just x` were already supported by the Stage 06 case-alternative grammar and
-now have explicit regression coverage alongside bare constructors. The new
-case-only entry point keeps ordinary function-clause parameters compatible:
-lower-case identifiers remain `pattern` nodes, while capitalized constructor
-spelling is preserved syntactically without constructor resolution. Idris 2's
-inspected case parser uses `=>` and `impossible` branch forms rather than a
-separate case-guard delimiter, so guard parsing remains a documented gap.
-Stage 08 adds the directly evidenced impossible branch spelling `pattern
-impossible`. The `impossible` keyword terminates the branch without an arrow
-or expression body, so it uses a separate named `impossible_case_alternative`
-node with one required `pattern` field; reusing `case_alternative` would falsely
-promise its required `body` field. The node is syntax-only: the grammar does
-not decide whether the pattern is actually unreachable. The bounded form uses
-the existing explicit `|` separators, and a trailing `|` is consumed for
-incomplete recovery. The full Idris source form may use braces, semicolons, and
-layout-sensitive alternatives; those separators are not claimed here. The
-lexer/source parser evidence reserves `impossible` as a keyword, and the
-upstream language history records the case spelling as a pattern followed by
-`impossible` (see the linked source references above and the Idris-dev parser
-example).
+function/lambda tree for an incomplete branch such as `case value of Just x =>`;
+missing `of` and layout-separated alternatives remain deferred. A case-only
+`constructor_pattern` node covers bare capitalized constructors such as
+`Nothing`. Unparenthesized applied constructors such as `Just x` are handled by
+the case-alternative grammar and have regression coverage alongside bare
+constructors. The case-only entry point keeps ordinary function-clause
+parameters compatible: lower-case identifiers remain `pattern` nodes, while
+capitalized constructor spelling is preserved syntactically without constructor
+resolution. Idris 2's inspected case parser uses `=>` and `impossible` branch
+forms rather than a separate case-guard delimiter, so guard parsing remains a
+documented gap. The grammar supports the directly evidenced impossible branch
+spelling `pattern impossible`. The `impossible` keyword terminates the branch
+without an arrow or expression body, so it uses a separate named
+`impossible_case_alternative` node with one required `pattern` field; reusing
+`case_alternative` would falsely promise its required `body` field. The node is
+syntax-only: the grammar does not decide whether the pattern is actually
+unreachable. The bounded form uses the existing explicit `|` separators, and a
+trailing `|` is consumed for incomplete recovery. The full Idris source form may
+use braces, semicolons, and layout-sensitive alternatives; those separators are
+not claimed here. The lexer/source parser evidence reserves `impossible` as a
+keyword, and the upstream language history records the case spelling as a
+pattern followed by `impossible` (see the linked source references above and the
+Idris-dev parser example).
 
-Stage 09 adds the bounded, source-evidenced braced form
+The grammar supports the bounded, source-evidenced braced form
 `case scrutinee of { alternative ; alternative ; }`. The braces and
 semicolons are anonymous structural delimiters, so the public tree remains a
 `case_expression` with named `scrutinee` and repeated `alternative` fields;
@@ -167,7 +164,7 @@ indentation-separated alternatives: the upstream parser's `column` and
 scanner or indentation state. Newline-only separation, `with`, and guards
 remain gaps.
 
-Stage 10 adds a separate `with_declaration` for the directly bounded explicit
+A separate `with_declaration` covers the directly bounded explicit
 form `name parameters with (view) { clause ; clause ; }`. The official views
 tutorial gives the header `filter p (x :: xs) with (filter p xs)` and refined
 clauses such as `filter p (x :: xs) | ( _ ** xs' ) = ...`; it also documents `_`
@@ -180,48 +177,47 @@ as `body`. Thus declaration parameters cannot be confused with post-bar view
 patterns. Existing pattern atoms are reused syntactically; dependent
 refinement, constructor resolution, and exhaustiveness are not inferred.
 
-Stage 11 adds an external scanner for layout-separated one-view `with`
-declarations. Indented refined clauses following the with header are
-delimited by indentation: the first clause establishes the layout column,
-subsequent clauses must match that exact indentation column, and the layout
-block terminates when indentation returns to a shallower column or EOF is
-reached. The public tree retains identical `with_declaration` and
-`with_clause` node shapes and fields, preserving the explicit
-brace/semicolon form alongside the layout form. Incomplete layout clauses
-recover gracefully within the `with_declaration` tree without unexpected
-top-level `ERROR` nodes.
+An external scanner handles layout-separated one-view `with` declarations.
+Indented refined clauses following the with header are delimited by indentation:
+the first clause establishes the layout column, subsequent clauses must match
+that exact indentation column, and the layout block terminates when indentation
+returns to a shallower column or EOF is reached. Both the layout form and the
+explicit brace/semicolon form produce the same `with_declaration` and
+`with_clause` node shapes and fields. Incomplete layout clauses recover
+gracefully within the `with_declaration` tree without unexpected top-level
+`ERROR` nodes.
 
-Stage 12 adds multiple-view `with` syntax for both explicit brace/semicolon and
+Multiple-view `with` syntax is supported in both explicit brace/semicolon and
 layout-separated forms. The `with` header accepts one or more `|`-separated
 parenthesized view expressions (e.g. `with (v1) | (v2)`), and each refined
-clause accepts matching `| view_pattern` segments (e.g. `f x y | p1 | p2 = body`).
-Existing single-view forms, AST node shapes (`with_declaration`, `with_clause`),
-and recovery behavior remain identical and fully backward compatible.
+clause accepts matching `| view_pattern` segments (e.g. `f x y | p1 | p2 =
+body`). Single-view forms use the same node shapes (`with_declaration`,
+`with_clause`) and the same recovery behavior.
 
-Stage 13 adds syntax-only support for literate Idris (`.lidr`) source files using
-bird tracks (`>`). Lines beginning with `>` at column 0 have the bird track
-stripped as `_bird_track` extras, parsing their enclosed declarations with full
-grammar fidelity including layout blocks and infix operators. Non-code prose
-lines and Markdown headers are captured as `literate_comment` extras. All standard
-`.idr` source files and symbolic `>` operators remain unaffected.
+The grammar has syntax-only support for literate Idris (`.lidr`) source files
+using bird tracks (`>`). Lines beginning with `>` at column 0 have the bird
+track stripped as `_bird_track` extras, parsing their enclosed declarations with
+full grammar fidelity including layout blocks and infix operators. Non-code
+prose lines and Markdown headers are captured as `literate_comment` extras. All
+standard `.idr` source files and symbolic `>` operators remain unaffected.
 
-Stage 14 adds Tree-sitter editor queries for syntax highlighting
+Tree-sitter editor queries cover syntax highlighting
 (`queries/highlights.scm`), symbol tagging (`queries/tags.scm`), and
 documentation language injections (`queries/injections.scm`). All query
 patterns conform to standard Tree-sitter capture conventions and match valid
 nodes in `src/node-types.json`.
 
-Stage 15 verifies and hardens runtime bindings across language ecosystems (C,
-Node.js, Rust). `binding.gyp` and `bindings/rust/build.rs` compile and link
-`src/scanner.c` alongside `src/parser.c`, `bindings/rust/lib.rs` exports
-standard query constants (`HIGHLIGHTS_QUERY`, `TAGS_QUERY`, `INJECTIONS_QUERY`),
-and `tree-sitter-idris2.pc.in` provides pkg-config metadata for C consumers.
+Runtime bindings exist for C, Node.js and Rust. `binding.gyp` and
+`bindings/rust/build.rs` compile and link `src/scanner.c` alongside
+`src/parser.c`, `bindings/rust/lib.rs` exports standard query constants
+(`HIGHLIGHTS_QUERY`, `TAGS_QUERY`, `INJECTIONS_QUERY`), and
+`tree-sitter-idris2.pc.in` provides pkg-config metadata for C consumers.
 
-Stage 16 completes Milestone M3 by adding and validating test suites across
-three real-world Idris 2 repositories (`idris2-prelude`, `idris2-json`, and
-`idris2-literate`). `scripts/test-real-repos.js` verifies that real-world files
-parse into structured ASTs with bounded, robust error recovery, and `npm test`
-now executes both the 27 corpus test suites and real-world repository validation.
+Test suites run the grammar over three real-world Idris 2 repositories
+(`idris2-prelude`, `idris2-json`, and `idris2-literate`).
+`scripts/test-real-repos.js` verifies that real-world files parse into
+structured ASTs with bounded, robust error recovery, and `npm test` runs both
+the 27 corpus test suites and real-world repository validation.
 
 ## Naming convention
 
@@ -230,22 +226,21 @@ Named nodes describe syntactic relationships (`module_declaration`,
 `type`, `expression`, `application`, `qualified_name`, `hole`,
 `explicit_binder`, `implicit_binder`, `data_declaration`,
 `constructor_declaration`, `constructor_name`, `operator_name`,
-`infix_expression`, `lambda_expression`, `case_expression`,
-`case_alternative`, `with_declaration`, `with_clause`, `pattern`,
-`parenthesized_pattern`,
-`constructor_application_pattern`, `constructor_pattern`, and `literate_comment`.
-Lexical names use `identifier`, `integer`, `double`, `char`, and `string`;
-comments use named extras (`line_comment`, `block_comment`, `doc_comment`,
-`literate_comment`). Structural children that exist only to factor the grammar
-are hidden with a leading underscore. Declaration names, module names, data names,
-constructor names, types, bodies, application functions/arguments, data parameters,
-constructor alternatives, and binder names/types use fields so downstream consumers
-do not depend on child position. The repeated `argument`, `parameters`, and
-`constructor` fields preserve source order. A singleton binder retains the Stage
-02 tree shape; additional comma-separated names add repeated `name` fields to
-that same binder node and share its one type field. Constructors are represented
-syntactically; their result types are not inferred from the enclosing data
-declaration.
+`infix_expression`, `lambda_expression`, `case_expression`, `case_alternative`,
+`with_declaration`, `with_clause`, `pattern`, `parenthesized_pattern`,
+`constructor_application_pattern`, `constructor_pattern`, and
+`literate_comment`. Lexical names use `identifier`, `integer`, `double`, `char`,
+and `string`; comments use named extras (`line_comment`, `block_comment`,
+`doc_comment`, `literate_comment`). Structural children that exist only to
+factor the grammar are hidden with a leading underscore. Declaration names,
+module names, data names, constructor names, types, bodies, application
+functions/arguments, data parameters, constructor alternatives, and binder
+names/types use fields so downstream consumers do not depend on child position.
+The repeated `argument`, `parameters`, and `constructor` fields preserve source
+order. A singleton binder has one `name` field; additional comma-separated names
+add repeated `name` fields to that same binder node and share its one type
+field. Constructors are represented syntactically; their result types are not
+inferred from the enclosing data declaration.
 
 ## Known gaps and follow-up
 
@@ -254,27 +249,27 @@ declaration.
 - Pragmas, raw/multiline strings, interpolation, and layout-sensitive
   `where`/`do` blocks need dedicated grammar and corpus work. Comments are
   recognized as named extras, but nested block-comment semantics remain a
-  follow-up. Fenced Markdown code blocks (` ```idris `) in literate files
-  remain a follow-up.
+  follow-up. Fenced Markdown code blocks (` ```idris `) in literate files remain
+  a follow-up.
 - Records, interfaces, implementations, namespaces, parameters, mutual blocks,
   visibility modifiers, and fixity declarations remain unsupported. Data
-  declarations are supported only in the delimiter-based `where` form covered
-  by the Stage 03 corpus; full layout semantics remain a gap. Operator names
-  are currently limited to ASCII symbolic runs and parenthesized forms.
+  declarations are supported only in the delimiter-based `where` form covered by
+  the corpus; full layout semantics remain a gap. Operator names are currently
+  limited to ASCII symbolic runs and parenthesized forms.
 - Expressions cover the bounded explicit-bar and brace/semicolon `case` forms
   and the explicit brace/semicolon as well as layout-separated single and
   multiple-view `with` forms described above, but do not cover layout-separated
-  case alternatives or fixity-dependent precedence. Stage 05 supports lambdas
-  and named function patterns only in the bounded forms above; bare constructor
+  case alternatives or fixity-dependent precedence. Lambdas and named function
+  patterns are supported only in the bounded forms above; bare constructor
   patterns are supported only through the case-specific constructor entry point,
-  unparenthesized constructor applications outside case alternatives,
-  lower-case constructor spellings, and pattern guards remain gaps. Idris 2
+  unparenthesized constructor applications outside case alternatives, lower-case
+  constructor spellings, and pattern guards remain gaps. Idris 2
   `impossible_case_alternative` covers `pattern impossible` with explicit bars
   or the bounded brace/semicolon form; indentation-separated alternatives and
   guard-like dependent pattern forms need a separate syntax contract. Infix
-  operators use one generic left-associative precedence in this stage. Binder
-  lists support comma-separated identifiers with one shared optional type; more
-  elaborate binder forms remain unsupported.
+  operators use one generic left-associative precedence. Binder lists support
+  comma-separated identifiers with one shared optional type; more elaborate
+  binder forms remain unsupported.
 - The repository remains on the pinned `tree-sitter-cli` `0.20.6`; generated
-  parser sources are synchronized with that CLI. A future tooling stage should
-  evaluate an upgrade together with runtime/binding compatibility.
+  parser sources are synchronized with that CLI. An upgrade should be evaluated
+  together with runtime/binding compatibility.
