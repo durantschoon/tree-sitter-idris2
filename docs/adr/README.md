@@ -1,7 +1,7 @@
 # Architecture Decision Records (ADRs)
 
 New cross-cutting or costly-to-reverse architectural decisions are recorded here
-as numbered ADRs (`0001`, `0002`, ...) following `docs/adr_convention.md`.
+as numbered ADRs (`0001`, `0002`, ...).
 
 ## Historical Baseline
 
