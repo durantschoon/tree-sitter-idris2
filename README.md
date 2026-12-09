@@ -55,7 +55,7 @@ let tree = parser.parse("module Main\nmain : Int\nmain = 42\n", None).unwrap();
 ### Node.js
 
 ```sh
-npm install github:durantschoon/tree-sitter-idris2
+npm install tree-sitter@^0.20.0 github:durantschoon/tree-sitter-idris2
 ```
 
 ```js

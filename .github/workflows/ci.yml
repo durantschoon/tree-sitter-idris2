@@ -24,8 +24,11 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install Node dependencies
+      - name: Install Node dependencies and build Node binding
         run: npm ci
+
+      - name: Verify Node binding loads
+        run: node -e "const lang = require('.'); if (lang.name !== 'idris2' || !Array.isArray(lang.nodeTypeInfo)) throw new Error('Invalid Node binding export');"
 
       - name: Verify generated parser is up to date
         run: |

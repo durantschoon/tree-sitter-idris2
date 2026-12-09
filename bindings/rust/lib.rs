@@ -45,5 +45,24 @@ mod tests {
         parser
             .set_language(super::language())
             .expect("Error loading idris2 language");
+
+        let source = "module Demo\ncheck x with (isZero x)\n  check x | True = 1\n  check x | _ = 0\n";
+        let tree = parser.parse(source, None).unwrap();
+        assert!(!tree.root_node().has_error(), "unexpected parse error in layout with");
+
+        let literate = "# Heading\n\n> module Lit\n> val : Int\n> val = 42\n";
+        let lit_tree = parser.parse(literate, None).unwrap();
+        assert!(!lit_tree.root_node().has_error(), "unexpected parse error in literate bird-track source");
+    }
+
+    #[test]
+    fn test_queries_compile() {
+        let lang = super::language();
+        tree_sitter::Query::new(lang, super::HIGHLIGHTS_QUERY)
+            .expect("HIGHLIGHTS_QUERY failed to compile");
+        tree_sitter::Query::new(lang, super::INJECTIONS_QUERY)
+            .expect("INJECTIONS_QUERY failed to compile");
+        tree_sitter::Query::new(lang, super::TAGS_QUERY)
+            .expect("TAGS_QUERY failed to compile");
     }
 }

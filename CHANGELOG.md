@@ -9,14 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `tree-sitter.json` grammar and bindings metadata for modern Tree-sitter tooling and editors.
+- VHS-style animated SVG terminal demo (`demo/demo.svg`, `demo/generate-demo.py`) and Charmbracelet VHS tape (`demo/demo.tape`), embedded in `README.md`.
 - Consumer usage examples (Rust and Node.js), CI badge, and explicit known-limitations section in `README.md`.
-- Parser regeneration check (`npx tree-sitter generate` + `git diff --exit-code src/`) in GitHub Actions CI.
+- Parser regeneration check (`npx tree-sitter generate` + `git diff --exit-code src/`), native Node binding build/load check, and Rust query compilation & `.idr`/`.lidr` parse tests in CI.
 
 ### Changed
+- Upgraded `nan` (`^2.15.0` -> `^2.22.0`) and enabled `"gypfile": true` in `package.json` so `npm install` builds the native Node.js binding on Node 20+.
 - Fixed license mismatch in `Cargo.toml` (`MIT` -> `ISC`) and corrected repository URL to `https://github.com/durantschoon/tree-sitter-idris2`.
 - Completed `package.json` metadata (`repository`, `homepage`, `bugs`, `files`, `contributors`) and removed unused `typescript-language-server` devDependency.
 - Hardened CI to fail on `npm test` errors (removed `|| true`) and run the pinned `tree-sitter-cli` corpus tests directly instead of compiling an unpinned CLI from Cargo.
-- Tightened `scripts/test-real-repos.js` to enforce per-file `(ERROR` / `(MISSING` bounds and non-zero exit checks.
+- Tightened `scripts/test-real-repos.js` to enforce per-file AST `(ERROR` / `(MISSING` ceilings and aligned `docs/syntax-inventory.md` and `docs/DECISIONS.md` (`D009`) with the early-preview baseline.
 
 ### Removed
 - Leftover root `test.idr` scratch file from the inherited 2022 repository.

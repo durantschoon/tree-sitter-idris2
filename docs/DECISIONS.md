@@ -64,10 +64,10 @@
 
 **Consequence:** `src/scanner.c` tracks layout block column state and newline boundaries, providing deterministic layout parsing and clean `.lidr` bird-track stripping while preserving infix symbolic operators.
 
-## D009 — Initial release baseline completion
+## D009 — Initial preview baseline (`0.0.1`)
 
-**Decision:** Finalize the Release 0.0.1 baseline covering Milestones M0–M3 across core `.idr` syntax, `.lidr` literate sources, Tree-sitter editor queries, multi-language bindings (C, Node.js, Rust), and verification against 3 real-world repositories.
+**Decision:** Finalize the initial `0.0.1` preview baseline covering Milestones M0–M3 across the recoverable core `.idr` syntax slice, `.lidr` bird-track literate sources, Tree-sitter editor queries, multi-language bindings (C, Node.js, Rust), 27 corpus test suites, and 3 ratcheted example files under `examples/`.
 
-**Rationale:** The syntax inventory is stabilized, tested across 27 corpus test suites, verified against real code, and packaged with standard runtime bindings.
+**Rationale:** The core syntax inventory is documented, tested across focused corpus fixtures and bounded error-recovery examples, and packaged with working C, Node.js, and Rust bindings, while unsupported Idris 2 constructs remain explicitly documented.
 
-**Consequence:** The parser is ready for downstream production usage and Graphify AST extraction.
+**Consequence:** The repository is ready for early-preview evaluation and initial Graphify AST extractor prototyping as broader Idris 2 grammar coverage continues.

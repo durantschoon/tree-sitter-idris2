@@ -213,11 +213,11 @@ Runtime bindings exist for C, Node.js and Rust. `binding.gyp` and
 (`HIGHLIGHTS_QUERY`, `TAGS_QUERY`, `INJECTIONS_QUERY`), and
 `tree-sitter-idris2.pc.in` provides pkg-config metadata for C consumers.
 
-Test suites run the grammar over three real-world Idris 2 repositories
-(`idris2-prelude`, `idris2-json`, and `idris2-literate`).
-`scripts/test-real-repos.js` verifies that real-world files parse into
-structured ASTs with bounded, robust error recovery, and `npm test` runs both
-the 27 corpus test suites and real-world repository validation.
+Test suites cover 27 focused corpus files plus three representative example
+files under `examples/` (`idris2-prelude/Basics.idr`, `idris2-json/JSON.idr`,
+and `idris2-literate/Tutorial.lidr`). `scripts/test-real-repos.js` verifies
+that those examples parse into structured ASTs within ratcheted error-recovery
+bounds, and `npm test` runs both the corpus suites and example validation.
 
 ## Naming convention
 
@@ -229,7 +229,7 @@ Named nodes describe syntactic relationships (`module_declaration`,
 `infix_expression`, `lambda_expression`, `case_expression`, `case_alternative`,
 `with_declaration`, `with_clause`, `pattern`, `parenthesized_pattern`,
 `constructor_application_pattern`, `constructor_pattern`, and
-`literate_comment`. Lexical names use `identifier`, `integer`, `double`, `char`,
+`literate_comment`). Lexical names use `identifier`, `integer`, `double`, `char`,
 and `string`; comments use named extras (`line_comment`, `block_comment`,
 `doc_comment`, `literate_comment`). Structural children that exist only to
 factor the grammar are hidden with a leading underscore. Declaration names,
