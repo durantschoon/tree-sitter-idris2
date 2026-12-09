@@ -6,6 +6,8 @@ An Idris 2 grammar for [Tree-sitter](https://tree-sitter.github.io/tree-sitter/)
 
 This repository is a maintained continuation of [`gwerbin/tree-sitter-idris2`](https://github.com/gwerbin/tree-sitter-idris2).
 
+![tree-sitter-idris2 feature demo](demo/demo.svg)
+
 ## Status
 
 **Early Preview (`0.0.1`)** — core recoverable syntax subset with C, Node.js, and Rust bindings.

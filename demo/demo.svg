@@ -1,0 +1,469 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-label="tree-sitter-idris2 feature demo">
+  <title>tree-sitter-idris2 — Feature Demo</title>
+  <style>
+
+    text {
+      font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      white-space: pre;
+    }
+    .b { font-weight: 700; }
+    .i { font-style: italic; }
+    .title {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      fill: #a6adc8;
+    }
+    .badge {
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      font-size: 11.5px;
+      fill: #89b4fa;
+    }
+    .cursor {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .progress-bar {
+      animation: progress 24s linear infinite;
+      transform-origin: 0 0;
+    }
+    @keyframes progress {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .scene_0 { animation: scene_0 24.0s linear infinite; }
+    @keyframes scene_0 {
+      0% { opacity: 1; }
+      32.708% { opacity: 1; }
+      33.333% { opacity: 0; }
+      99.9% { opacity: 0; }
+      100% { opacity: 1; }
+    }    .s0_l0 { opacity: 0; animation: s0_l0 24.0s linear infinite; }
+    @keyframes s0_l0 {
+      0%, 0.750% { opacity: 0; }
+      0.833% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l1 { opacity: 0; animation: s0_l1 24.0s linear infinite; }
+    @keyframes s0_l1 {
+      0%, 3.667% { opacity: 0; }
+      3.750% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l2 { opacity: 0; animation: s0_l2 24.0s linear infinite; }
+    @keyframes s0_l2 {
+      0%, 4.500% { opacity: 0; }
+      4.583% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l3 { opacity: 0; animation: s0_l3 24.0s linear infinite; }
+    @keyframes s0_l3 {
+      0%, 5.333% { opacity: 0; }
+      5.417% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l4 { opacity: 0; animation: s0_l4 24.0s linear infinite; }
+    @keyframes s0_l4 {
+      0%, 6.167% { opacity: 0; }
+      6.250% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l5 { opacity: 0; animation: s0_l5 24.0s linear infinite; }
+    @keyframes s0_l5 {
+      0%, 7.417% { opacity: 0; }
+      7.500% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l6 { opacity: 0; animation: s0_l6 24.0s linear infinite; }
+    @keyframes s0_l6 {
+      0%, 8.250% { opacity: 0; }
+      8.333% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l7 { opacity: 0; animation: s0_l7 24.0s linear infinite; }
+    @keyframes s0_l7 {
+      0%, 9.083% { opacity: 0; }
+      9.167% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l8 { opacity: 0; animation: s0_l8 24.0s linear infinite; }
+    @keyframes s0_l8 {
+      0%, 9.917% { opacity: 0; }
+      10.000% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l9 { opacity: 0; animation: s0_l9 24.0s linear infinite; }
+    @keyframes s0_l9 {
+      0%, 10.750% { opacity: 0; }
+      10.833% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l10 { opacity: 0; animation: s0_l10 24.0s linear infinite; }
+    @keyframes s0_l10 {
+      0%, 11.583% { opacity: 0; }
+      11.667% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l11 { opacity: 0; animation: s0_l11 24.0s linear infinite; }
+    @keyframes s0_l11 {
+      0%, 12.417% { opacity: 0; }
+      12.500% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l12 { opacity: 0; animation: s0_l12 24.0s linear infinite; }
+    @keyframes s0_l12 {
+      0%, 13.250% { opacity: 0; }
+      13.333% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l13 { opacity: 0; animation: s0_l13 24.0s linear infinite; }
+    @keyframes s0_l13 {
+      0%, 14.500% { opacity: 0; }
+      14.583% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l14 { opacity: 0; animation: s0_l14 24.0s linear infinite; }
+    @keyframes s0_l14 {
+      0%, 15.750% { opacity: 0; }
+      15.833% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l15 { opacity: 0; animation: s0_l15 24.0s linear infinite; }
+    @keyframes s0_l15 {
+      0%, 17.000% { opacity: 0; }
+      17.083% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l16 { opacity: 0; animation: s0_l16 24.0s linear infinite; }
+    @keyframes s0_l16 {
+      0%, 17.833% { opacity: 0; }
+      17.917% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l17 { opacity: 0; animation: s0_l17 24.0s linear infinite; }
+    @keyframes s0_l17 {
+      0%, 20.333% { opacity: 0; }
+      20.417% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s0_l18 { opacity: 0; animation: s0_l18 24.0s linear infinite; }
+    @keyframes s0_l18 {
+      0%, 21.167% { opacity: 0; }
+      21.250% { opacity: 1; }
+      33.333% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .scene_1 { opacity: 0; animation: scene_1 24.0s linear infinite; }
+    @keyframes scene_1 {
+      0%, 33.125% { opacity: 0; }
+      33.333% { opacity: 1; }
+      66.042% { opacity: 1; }
+      66.667% { opacity: 0; }
+      100% { opacity: 0; }
+    }    .s1_l0 { opacity: 0; animation: s1_l0 24.0s linear infinite; }
+    @keyframes s1_l0 {
+      0%, 34.083% { opacity: 0; }
+      34.167% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l1 { opacity: 0; animation: s1_l1 24.0s linear infinite; }
+    @keyframes s1_l1 {
+      0%, 37.000% { opacity: 0; }
+      37.083% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l2 { opacity: 0; animation: s1_l2 24.0s linear infinite; }
+    @keyframes s1_l2 {
+      0%, 37.833% { opacity: 0; }
+      37.917% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l3 { opacity: 0; animation: s1_l3 24.0s linear infinite; }
+    @keyframes s1_l3 {
+      0%, 39.083% { opacity: 0; }
+      39.167% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l4 { opacity: 0; animation: s1_l4 24.0s linear infinite; }
+    @keyframes s1_l4 {
+      0%, 39.917% { opacity: 0; }
+      40.000% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l5 { opacity: 0; animation: s1_l5 24.0s linear infinite; }
+    @keyframes s1_l5 {
+      0%, 40.750% { opacity: 0; }
+      40.833% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l6 { opacity: 0; animation: s1_l6 24.0s linear infinite; }
+    @keyframes s1_l6 {
+      0%, 42.000% { opacity: 0; }
+      42.083% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l7 { opacity: 0; animation: s1_l7 24.0s linear infinite; }
+    @keyframes s1_l7 {
+      0%, 43.250% { opacity: 0; }
+      43.333% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l8 { opacity: 0; animation: s1_l8 24.0s linear infinite; }
+    @keyframes s1_l8 {
+      0%, 44.083% { opacity: 0; }
+      44.167% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l9 { opacity: 0; animation: s1_l9 24.0s linear infinite; }
+    @keyframes s1_l9 {
+      0%, 44.917% { opacity: 0; }
+      45.000% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l10 { opacity: 0; animation: s1_l10 24.0s linear infinite; }
+    @keyframes s1_l10 {
+      0%, 45.750% { opacity: 0; }
+      45.833% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l11 { opacity: 0; animation: s1_l11 24.0s linear infinite; }
+    @keyframes s1_l11 {
+      0%, 47.000% { opacity: 0; }
+      47.083% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l12 { opacity: 0; animation: s1_l12 24.0s linear infinite; }
+    @keyframes s1_l12 {
+      0%, 47.833% { opacity: 0; }
+      47.917% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l13 { opacity: 0; animation: s1_l13 24.0s linear infinite; }
+    @keyframes s1_l13 {
+      0%, 48.667% { opacity: 0; }
+      48.750% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l14 { opacity: 0; animation: s1_l14 24.0s linear infinite; }
+    @keyframes s1_l14 {
+      0%, 49.500% { opacity: 0; }
+      49.583% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l15 { opacity: 0; animation: s1_l15 24.0s linear infinite; }
+    @keyframes s1_l15 {
+      0%, 50.750% { opacity: 0; }
+      50.833% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l16 { opacity: 0; animation: s1_l16 24.0s linear infinite; }
+    @keyframes s1_l16 {
+      0%, 53.250% { opacity: 0; }
+      53.333% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s1_l17 { opacity: 0; animation: s1_l17 24.0s linear infinite; }
+    @keyframes s1_l17 {
+      0%, 54.083% { opacity: 0; }
+      54.167% { opacity: 1; }
+      66.667% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .scene_2 { opacity: 0; animation: scene_2 24.0s linear infinite; }
+    @keyframes scene_2 {
+      0%, 66.458% { opacity: 0; }
+      66.667% { opacity: 1; }
+      99.375% { opacity: 1; }
+      100.000% { opacity: 0; }
+      100% { opacity: 0; }
+    }    .s2_l0 { opacity: 0; animation: s2_l0 24.0s linear infinite; }
+    @keyframes s2_l0 {
+      0%, 67.417% { opacity: 0; }
+      67.500% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l1 { opacity: 0; animation: s2_l1 24.0s linear infinite; }
+    @keyframes s2_l1 {
+      0%, 69.917% { opacity: 0; }
+      70.000% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l2 { opacity: 0; animation: s2_l2 24.0s linear infinite; }
+    @keyframes s2_l2 {
+      0%, 71.167% { opacity: 0; }
+      71.250% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l3 { opacity: 0; animation: s2_l3 24.0s linear infinite; }
+    @keyframes s2_l3 {
+      0%, 72.417% { opacity: 0; }
+      72.500% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l4 { opacity: 0; animation: s2_l4 24.0s linear infinite; }
+    @keyframes s2_l4 {
+      0%, 73.667% { opacity: 0; }
+      73.750% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l5 { opacity: 0; animation: s2_l5 24.0s linear infinite; }
+    @keyframes s2_l5 {
+      0%, 74.917% { opacity: 0; }
+      75.000% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l6 { opacity: 0; animation: s2_l6 24.0s linear infinite; }
+    @keyframes s2_l6 {
+      0%, 76.167% { opacity: 0; }
+      76.250% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l7 { opacity: 0; animation: s2_l7 24.0s linear infinite; }
+    @keyframes s2_l7 {
+      0%, 77.417% { opacity: 0; }
+      77.500% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l8 { opacity: 0; animation: s2_l8 24.0s linear infinite; }
+    @keyframes s2_l8 {
+      0%, 79.083% { opacity: 0; }
+      79.167% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l9 { opacity: 0; animation: s2_l9 24.0s linear infinite; }
+    @keyframes s2_l9 {
+      0%, 79.917% { opacity: 0; }
+      80.000% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l10 { opacity: 0; animation: s2_l10 24.0s linear infinite; }
+    @keyframes s2_l10 {
+      0%, 81.167% { opacity: 0; }
+      81.250% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l11 { opacity: 0; animation: s2_l11 24.0s linear infinite; }
+    @keyframes s2_l11 {
+      0%, 82.417% { opacity: 0; }
+      82.500% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l12 { opacity: 0; animation: s2_l12 24.0s linear infinite; }
+    @keyframes s2_l12 {
+      0%, 83.667% { opacity: 0; }
+      83.750% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l13 { opacity: 0; animation: s2_l13 24.0s linear infinite; }
+    @keyframes s2_l13 {
+      0%, 85.333% { opacity: 0; }
+      85.417% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l14 { opacity: 0; animation: s2_l14 24.0s linear infinite; }
+    @keyframes s2_l14 {
+      0%, 86.167% { opacity: 0; }
+      86.250% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l15 { opacity: 0; animation: s2_l15 24.0s linear infinite; }
+    @keyframes s2_l15 {
+      0%, 88.250% { opacity: 0; }
+      88.333% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }    .s2_l16 { opacity: 0; animation: s2_l16 24.0s linear infinite; }
+    @keyframes s2_l16 {
+      0%, 89.917% { opacity: 0; }
+      90.000% { opacity: 1; }
+      100.000% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+
+  <!-- Terminal Window Frame -->
+  <rect x="0.5" y="0.5" width="859" height="499" rx="12" fill="#1e1e2e" stroke="#313244" stroke-width="1"/>
+  <path d="M 12 0.5 H 848 A 11.5 11.5 0 0 1 859.5 12 V 38 H 0.5 V 12 A 11.5 11.5 0 0 1 12 0.5 Z" fill="#181825"/>
+  <line x1="0.5" y1="38" x2="859.5" y2="38" stroke="#313244" stroke-width="1"/>
+
+  <!-- Traffic-light window controls -->
+  <circle cx="22" cy="19" r="6" fill="#f38ba8"/>
+  <circle cx="42" cy="19" r="6" fill="#f9e2af"/>
+  <circle cx="62" cy="19" r="6" fill="#a6e3a1"/>
+  <text x="430" y="23" text-anchor="middle" class="title">tree-sitter-idris2 — zsh</text>
+
+  <!-- Animated Scenes -->
+  <g class="scene_0">
+    <text x="840" y="24" text-anchor="end" class="badge">1/3  Idris 2 syntax &amp; queries/highlights.scm</text>
+    <text x="24" y="58" class="s0_l0"><tspan fill="#a6e3a1" class="b">$ </tspan><tspan fill="#cdd6f4">cat demo.idr</tspan></text>
+    <text x="24" y="79" class="s0_l1"><tspan fill="#cba6f7" class="b">module </tspan><tspan fill="#f9e2af">Demo.Parity</tspan></text>
+    <text x="24" y="100" class="s0_l2"><tspan fill="#cba6f7" class="b">import </tspan><tspan fill="#f9e2af">Prelude.Basics</tspan></text>
+    <text x="24" y="121" class="s0_l3"><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="142" class="s0_l4"><tspan fill="#6c7086" class="i">||| Dependent binders, data, case, impossible &amp; layout `with`</tspan></text>
+    <text x="24" y="163" class="s0_l5"><tspan fill="#cba6f7" class="b">data </tspan><tspan fill="#f9e2af">Nat </tspan><tspan fill="#a6adc8">: </tspan><tspan fill="#f9e2af">Type </tspan><tspan fill="#cba6f7" class="b">where</tspan></text>
+    <text x="24" y="184" class="s0_l6"><tspan fill="#fab387">  Z </tspan><tspan fill="#a6adc8">: </tspan><tspan fill="#f9e2af">Nat</tspan></text>
+    <text x="24" y="205" class="s0_l7"><tspan fill="#89dceb">| </tspan><tspan fill="#fab387">S </tspan><tspan fill="#a6adc8">: </tspan><tspan fill="#f9e2af">Nat </tspan><tspan fill="#89dceb">-&gt; </tspan><tspan fill="#f9e2af">Nat</tspan></text>
+    <text x="24" y="226" class="s0_l8"><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="247" class="s0_l9"><tspan fill="#89b4fa">id </tspan><tspan fill="#a6adc8">: </tspan><tspan fill="#a6adc8">{</tspan><tspan fill="#f5c2e7">a </tspan><tspan fill="#a6adc8">: </tspan><tspan fill="#f9e2af">Type</tspan><tspan fill="#a6adc8">} </tspan><tspan fill="#89dceb">-&gt; </tspan><tspan fill="#f9e2af">a </tspan><tspan fill="#89dceb">-&gt; </tspan><tspan fill="#f9e2af">a</tspan></text>
+    <text x="24" y="268" class="s0_l10"><tspan fill="#89b4fa">id </tspan><tspan fill="#f5c2e7">x </tspan><tspan fill="#89dceb">= </tspan><tspan fill="#cdd6f4">x</tspan></text>
+    <text x="24" y="289" class="s0_l11"><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="310" class="s0_l12"><tspan fill="#89b4fa">compare </tspan><tspan fill="#f5c2e7">x </tspan><tspan fill="#f5c2e7">y </tspan><tspan fill="#cba6f7" class="b">with </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#89b4fa">isZero </tspan><tspan fill="#cdd6f4">x</tspan><tspan fill="#a6adc8">) </tspan><tspan fill="#89dceb">| </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#89b4fa">isZero </tspan><tspan fill="#cdd6f4">y</tspan><tspan fill="#a6adc8">)</tspan></text>
+    <text x="24" y="331" class="s0_l13"><tspan fill="#89b4fa">  compare </tspan><tspan fill="#f5c2e7">x </tspan><tspan fill="#f5c2e7">y </tspan><tspan fill="#89dceb">| </tspan><tspan fill="#fab387">True </tspan><tspan fill="#89dceb">| </tspan><tspan fill="#fab387">True  </tspan><tspan fill="#89dceb">= </tspan><tspan fill="#fab387">0</tspan></text>
+    <text x="24" y="352" class="s0_l14"><tspan fill="#89b4fa">  compare </tspan><tspan fill="#f5c2e7">x </tspan><tspan fill="#f5c2e7">y </tspan><tspan fill="#89dceb">| </tspan><tspan fill="#94e2d5">_    </tspan><tspan fill="#89dceb">| </tspan><tspan fill="#94e2d5">_     </tspan><tspan fill="#89dceb">= </tspan><tspan fill="#fab387">1</tspan></text>
+    <text x="24" y="373" class="s0_l15"><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="394" class="s0_l16"><tspan fill="#89b4fa">safeHead </tspan><tspan fill="#f5c2e7">xs </tspan><tspan fill="#89dceb">= </tspan><tspan fill="#cba6f7" class="b">case </tspan><tspan fill="#cdd6f4">xs </tspan><tspan fill="#cba6f7" class="b">of </tspan><tspan fill="#a6adc8">{ </tspan><tspan fill="#fab387">Nil </tspan><tspan fill="#cba6f7" class="b">impossible</tspan><tspan fill="#a6adc8">; </tspan><tspan fill="#fab387">Cons </tspan><tspan fill="#cdd6f4">x </tspan><tspan fill="#94e2d5">_ </tspan><tspan fill="#89dceb">=&gt; </tspan><tspan fill="#cdd6f4">x </tspan><tspan fill="#a6adc8">}</tspan></text>
+    <text x="24" y="415" class="s0_l17"><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="436" class="s0_l18"><tspan fill="#a6e3a1" class="b">✓ </tspan><tspan fill="#a6adc8">Highlighted via </tspan><tspan fill="#94e2d5">queries/highlights.scm</tspan><tspan fill="#a6adc8">  •  Tags via </tspan><tspan fill="#94e2d5">queries/tags.scm</tspan></text>
+    <text x="24" y="461"><tspan fill="#a6e3a1" class="b">$ </tspan></text>
+    <rect x="41" y="449" width="8" height="15" rx="1" fill="#cdd6f4" class="cursor"/>
+  </g>
+  <g class="scene_1">
+    <text x="840" y="24" text-anchor="end" class="badge">2/3  Literate .lidr &amp; structured AST</text>
+    <text x="24" y="58" class="s1_l0"><tspan fill="#a6e3a1" class="b">$ </tspan><tspan fill="#cdd6f4">npx tree-sitter parse literate-prose-and-code.lidr</tspan></text>
+    <text x="24" y="79" class="s1_l1"><tspan fill="#a6adc8">(</tspan><tspan fill="#89b4fa" class="b">module</tspan></text>
+    <text x="24" y="100" class="s1_l2"><tspan fill="#a6adc8">  (</tspan><tspan fill="#6c7086">literate_comment</tspan><tspan fill="#a6adc8">)</tspan><tspan fill="#6c7086" class="i">            # Literate Module Header</tspan></text>
+    <text x="24" y="121" class="s1_l3"><tspan fill="#a6adc8">  (</tspan><tspan fill="#89b4fa">declaration</tspan><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="142" class="s1_l4"><tspan fill="#a6adc8">    (</tspan><tspan fill="#f9e2af">module_declaration</tspan><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="163" class="s1_l5"><tspan fill="#f5c2e7">      name: </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#f9e2af">module_name </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#94e2d5">identifier</tspan><tspan fill="#a6adc8">) (</tspan><tspan fill="#94e2d5">identifier</tspan><tspan fill="#a6adc8">))))</tspan></text>
+    <text x="24" y="184" class="s1_l6"><tspan fill="#a6adc8">  (</tspan><tspan fill="#6c7086">literate_comment</tspan><tspan fill="#a6adc8">)</tspan><tspan fill="#6c7086" class="i">            Here is another prose paragraph.</tspan></text>
+    <text x="24" y="205" class="s1_l7"><tspan fill="#a6adc8">  (</tspan><tspan fill="#89b4fa">declaration</tspan><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="226" class="s1_l8"><tspan fill="#a6adc8">    (</tspan><tspan fill="#f9e2af">type_signature</tspan><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="247" class="s1_l9"><tspan fill="#f5c2e7">      name: </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#94e2d5">identifier</tspan><tspan fill="#a6adc8">)</tspan><tspan fill="#6c7086" class="i">           &gt; answer : Int</tspan></text>
+    <text x="24" y="268" class="s1_l10"><tspan fill="#f5c2e7">      type: </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#f9e2af">type </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#94e2d5">identifier</tspan><tspan fill="#a6adc8">))))</tspan></text>
+    <text x="24" y="289" class="s1_l11"><tspan fill="#a6adc8">  (</tspan><tspan fill="#89b4fa">declaration</tspan><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="310" class="s1_l12"><tspan fill="#a6adc8">    (</tspan><tspan fill="#f9e2af">function_definition</tspan><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="331" class="s1_l13"><tspan fill="#f5c2e7">      name: </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#94e2d5">identifier</tspan><tspan fill="#a6adc8">)</tspan><tspan fill="#6c7086" class="i">           &gt; answer = 42</tspan></text>
+    <text x="24" y="352" class="s1_l14"><tspan fill="#f5c2e7">      body: </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#f9e2af">expression </tspan><tspan fill="#a6adc8">(</tspan><tspan fill="#fab387">integer</tspan><tspan fill="#a6adc8">))))</tspan></text>
+    <text x="24" y="373" class="s1_l15"><tspan fill="#a6adc8">  (</tspan><tspan fill="#6c7086">literate_comment</tspan><tspan fill="#a6adc8">))</tspan><tspan fill="#6c7086" class="i">           Concluding remarks for the reader.</tspan></text>
+    <text x="24" y="394" class="s1_l16"><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="415" class="s1_l17"><tspan fill="#a6e3a1" class="b">✓ </tspan><tspan fill="#a6adc8">Bird-track </tspan><tspan fill="#fab387" class="b">&gt;</tspan><tspan fill="#a6adc8"> code &amp; prose parsed by external C scanner (</tspan><tspan fill="#94e2d5">src/scanner.c</tspan><tspan fill="#a6adc8">)</tspan></text>
+    <text x="24" y="440"><tspan fill="#a6e3a1" class="b">$ </tspan></text>
+    <rect x="41" y="428" width="8" height="15" rx="1" fill="#cdd6f4" class="cursor"/>
+  </g>
+  <g class="scene_2">
+    <text x="840" y="24" text-anchor="end" class="badge">3/3  Corpus tests, example ratchets &amp; Rust bindings</text>
+    <text x="24" y="58" class="s2_l0"><tspan fill="#a6e3a1" class="b">$ </tspan><tspan fill="#cdd6f4">npm test</tspan></text>
+    <text x="24" y="79" class="s2_l1"><tspan fill="#a6adc8">  module-import-declarations:   </tspan><tspan fill="#a6e3a1" class="b">✓ </tspan><tspan fill="#a6e3a1">module, import, and declarations</tspan></text>
+    <text x="24" y="100" class="s2_l2"><tspan fill="#a6adc8">  data-declarations:            </tspan><tspan fill="#a6e3a1" class="b">✓ </tspan><tspan fill="#a6e3a1">data declarations</tspan></text>
+    <text x="24" y="121" class="s2_l3"><tspan fill="#a6adc8">  dependent-binders:            </tspan><tspan fill="#a6e3a1" class="b">✓ </tspan><tspan fill="#a6e3a1">dependent binders</tspan></text>
+    <text x="24" y="142" class="s2_l4"><tspan fill="#a6adc8">  impossible-case-branches:     </tspan><tspan fill="#a6e3a1" class="b">✓ </tspan><tspan fill="#a6e3a1">impossible case branches</tspan></text>
+    <text x="24" y="163" class="s2_l5"><tspan fill="#a6adc8">  multiple-views:               </tspan><tspan fill="#a6e3a1" class="b">✓ </tspan><tspan fill="#a6e3a1">multiple view with clauses</tspan></text>
+    <text x="24" y="184" class="s2_l6"><tspan fill="#a6adc8">  literate-layout-with:         </tspan><tspan fill="#a6e3a1" class="b">✓ </tspan><tspan fill="#a6e3a1">literate layout with clauses</tspan></text>
+    <text x="24" y="205" class="s2_l7"><tspan fill="#6c7086">  ...                           </tspan><tspan fill="#a6e3a1" class="b">✓ </tspan><tspan fill="#a6e3a1" class="b">27/27 corpus suites passed</tspan></text>
+    <text x="24" y="226" class="s2_l8"><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="247" class="s2_l9"><tspan fill="#cdd6f4">Testing 3 Idris 2 example files:</tspan></text>
+    <text x="24" y="268" class="s2_l10"><tspan fill="#a6e3a1" class="b">  ✓ </tspan><tspan fill="#cdd6f4">examples/idris2-json/JSON.idr       </tspan><tspan fill="#6c7086">(35 lines, 15/15 bounded AST errors)</tspan></text>
+    <text x="24" y="289" class="s2_l11"><tspan fill="#a6e3a1" class="b">  ✓ </tspan><tspan fill="#cdd6f4">examples/idris2-literate/Tutorial.lidr </tspan><tspan fill="#6c7086">(33 lines, 1/1 bounded AST error)</tspan></text>
+    <text x="24" y="310" class="s2_l12"><tspan fill="#a6e3a1" class="b">  ✓ </tspan><tspan fill="#cdd6f4">examples/idris2-prelude/Basics.idr  </tspan><tspan fill="#6c7086">(37 lines, 7/7 bounded AST errors)</tspan></text>
+    <text x="24" y="331" class="s2_l13"><tspan fill="#cdd6f4"></tspan></text>
+    <text x="24" y="352" class="s2_l14"><tspan fill="#a6e3a1" class="b">$ </tspan><tspan fill="#cdd6f4">cargo test</tspan></text>
+    <text x="24" y="373" class="s2_l15"><tspan fill="#a6adc8">  running 1 test  •  test tests::test_can_load_grammar ... </tspan><tspan fill="#a6e3a1" class="b">ok</tspan></text>
+    <text x="24" y="394" class="s2_l16"><tspan fill="#a6adc8">  test result: </tspan><tspan fill="#a6e3a1" class="b">ok</tspan><tspan fill="#a6adc8">. 1 passed; 0 failed  (C, Node.js &amp; Rust bindings ready)</tspan></text>
+    <text x="24" y="419"><tspan fill="#a6e3a1" class="b">$ </tspan></text>
+    <rect x="41" y="407" width="8" height="15" rx="1" fill="#cdd6f4" class="cursor"/>
+  </g>
+
+  <!-- Subtle loop progress bar -->
+  <rect x="0" y="497" width="860" height="3" fill="#89b4fa" opacity="0.55" class="progress-bar"/>
+</svg>
