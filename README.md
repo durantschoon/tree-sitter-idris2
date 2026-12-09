@@ -6,6 +6,9 @@ An Idris 2 grammar for [Tree-sitter](https://tree-sitter.github.io/tree-sitter/)
 
 This repository is a maintained continuation of [`gwerbin/tree-sitter-idris2`](https://github.com/gwerbin/tree-sitter-idris2).
 
+> [!NOTE]
+> **Status: Paused / On Ice.** Active development on this grammar is paused while evaluating [`kayhide/tree-sitter-idris`](https://github.com/kayhide/tree-sitter-idris) (which already covers broader Idris 2 layout, declaration families, and Python bindings). This repository remains intact with its 27-suite corpus, `.lidr` bird-track + multi-view `with` fixtures, and [Graphify integration design](docs/GRAPHIFY_INTEGRATION.md) if resumed.
+
 ![tree-sitter-idris2 feature demo](demo/demo.svg)
 
 ## Status
