@@ -22,20 +22,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Verify generated parser is up to date
+        run: |
+          npx tree-sitter generate
+          git diff --exit-code src/
+
+      - name: Run Tree-sitter corpus and example tests
+        run: npm test
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install Tree-sitter CLI
-        run: cargo install tree-sitter-cli --locked
-
-      - name: Run Tree-sitter Tests
-        run: tree-sitter test
-
       - name: Test Rust Binding
         run: cargo test
-
-      - name: Test Node Binding
-        run: |
-          npm ci || npm install
-          npm test || true

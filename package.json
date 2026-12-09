@@ -1,7 +1,7 @@
 {
   "name": "tree-sitter-idris2",
   "version": "0.0.1",
-  "description": "Tree Sitter grammar for Idris 2",
+  "description": "Idris 2 grammar for tree-sitter",
   "main": "bindings/node",
   "gypfile": false,
   "scripts": {
@@ -14,12 +14,32 @@
     "idris2"
   ],
   "author": "Greg Werbin",
+  "contributors": [
+    "Durant Schoon"
+  ],
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/durantschoon/tree-sitter-idris2.git"
+  },
+  "homepage": "https://github.com/durantschoon/tree-sitter-idris2#readme",
+  "bugs": {
+    "url": "https://github.com/durantschoon/tree-sitter-idris2/issues"
+  },
+  "files": [
+    "LICENSE.txt",
+    "README.md",
+    "binding.gyp",
+    "bindings/node/",
+    "grammar.js",
+    "queries/",
+    "src/",
+    "tree-sitter.json"
+  ],
   "dependencies": {
     "nan": "^2.15.0"
   },
   "devDependencies": {
-    "tree-sitter-cli": "^0.20.6",
-    "typescript-language-server": "^0.9.7"
+    "tree-sitter-cli": "^0.20.6"
   }
 }

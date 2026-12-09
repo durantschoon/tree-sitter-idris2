@@ -1,0 +1,42 @@
+{
+  "grammars": [
+    {
+      "name": "idris2",
+      "camelcase": "Idris2",
+      "scope": "source.idris2",
+      "path": ".",
+      "file-types": [
+        "idr",
+        "lidr"
+      ],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "tags": "queries/tags.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.0.1",
+    "license": "ISC",
+    "description": "Idris 2 grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Greg Werbin"
+      },
+      {
+        "name": "Durant Schoon"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/durantschoon/tree-sitter-idris2"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "node": true,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}
